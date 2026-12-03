@@ -18,7 +18,9 @@ https://www.binance.com/en/survey/fb26d2bd25e04329b1ba77c7b3811d23
   (in the announcement that gate is written under the Innovation Award;
   the Pioneer/Interaction section states no minimum — submit either way).
 - Like the community-promo survey, it is tied to his Binance account, so
-  Abubakar submits it himself. Status: NOT YET SUBMITTED as of 2026-11-22.
+  Abubakar submitted it himself. **Status: SUBMITTED 2026-11-22 ~16:14 WAT**
+  (his screenshot shows the survey's "Survey already completed" screen,
+  which also offers an Edit Response button if anything needs changing).
 
 ## Submission channel — earlier status (2026-11-18, superseded)
 

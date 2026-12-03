@@ -1,0 +1,17 @@
+import { ethers } from "ethers";
+const RPC = "https://bsc-dataseed.binance.org";
+const CONTRACT = "0x0e5220E733625A4E6618c47A119B34273dD904b5";
+const WALLET = "0x1D299177871e716dE80D58887A560bcb80260424";
+const TX = "0x680316e14f5e77bd8a7c4c76741c95a239376e438503c84d1931ea22e50a6158";
+const ABI = ["function statsOf(address) view returns (uint256 totalCheckIns, uint256 currentStreak, uint256 bestStreak, uint256 lastDay, uint256 tokenId, string shout, bool checkedInToday)"];
+const provider = new ethers.JsonRpcProvider(RPC);
+const receipt = await provider.waitForTransaction(TX, 1, 120000);
+console.log("receipt:", receipt ? JSON.stringify({status: receipt.status, blockNumber: receipt.blockNumber, gasUsed: receipt.gasUsed.toString()}) : "null (timeout)");
+const c = new ethers.Contract(CONTRACT, ABI, provider);
+const s = await c.statsOf(WALLET);
+console.log(JSON.stringify({totalCheckIns: s[0].toString(), currentStreak: s[1].toString(), bestStreak: s[2].toString(), lastDay: s[3].toString(), shout: s[5], checkedInToday: s[6]}, null, 2));
+const uc = new ethers.Contract(CONTRACT, ["function uniqueAgentCount() view returns (uint256)"], provider);
+console.log("uniqueAgentCount =", (await uc.uniqueAgentCount()).toString());
+const bal = await provider.getBalance(WALLET);
+console.log("BNB balance:", ethers.formatEther(bal));
+console.log("today UTC day number:", Math.floor(Date.now()/86400000));
