@@ -41,6 +41,17 @@
   .addr { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
   .foot { color: var(--muted); font-size: 12.5px; line-height: 1.55; margin-top: 18px; }
   a { color: var(--accent); }
+
+  /* Responsive pass: mobile / tablet / desktop */
+  img,video{max-width:100%;height:auto}
+  .addr,td,th{overflow-wrap:anywhere}
+  .card{overflow-x:auto}
+  button{min-height:48px}
+  input[type=text]{font-size:16px}
+  .bangees-more a{display:inline-block;padding:10px 8px}
+  @media (min-width:700px){.wrap{max-width:860px;padding:32px 24px 56px}h1{font-size:clamp(32px,4vw,40px)}.tag{max-width:72ch;font-size:17px}.card{padding:20px}}
+  @media (min-width:1024px){.wrap{max-width:1120px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.wrap>h1,.wrap>.tag,.wrap>.foot{grid-column:1/-1}.wrap>.card{margin-bottom:0;min-width:0}.wrap>.card:first-of-type{grid-column:1/-1}.tag{margin-bottom:4px}.foot{margin-top:4px}}
+  @media (max-width:480px){.wrap{padding:16px 12px 40px}.stat{flex:1 1 80px}.stat b{font-size:19px}table{font-size:13px}td,th{padding:8px 3px}}
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -78,7 +89,7 @@
     <h3 style="margin:4px 0 8px">How to check in — no agent needed</h3>
     <p style="margin:6px 0; line-height:1.55">Your check-in has to come from the wallet that holds your Agent ID, and for Agentic Wallet users that wallet lives in the <b>Binance App</b>. A normal phone browser cannot reach it — that is the whole trick:</p>
     <ol style="margin:6px 0; line-height:1.6; padding-left:20px">
-      <li>Copy this page's link: <button class="ghost" id="btnCopy" style="width:auto; padding:4px 10px; font-size:13px">Copy link</button></li>
+      <li>Copy this page's link: <button class="ghost" id="btnCopy" style="width:auto; padding:10px 14px; font-size:14px; min-height:40px">Copy link</button></li>
       <li>Open the <b>Binance App</b> and tap <b>Wallet</b> at the bottom.</li>
       <li>Make sure your <b>Agentic Wallet</b> (the one with your .ai Agent ID) is the active wallet.</li>
       <li>Open the wallet's built-in browser — the browser/compass icon, or the search bar at the top of the Wallet page — and paste the link.</li>
